@@ -17,7 +17,7 @@ export const MaterialChart = ({ p }) => {
     <section className="tes-card p-5" data-testid="material-chart">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <h3 className="tes-h3">03 / Material comparison</h3>
-        <div className="flex gap-1 p-1 rounded-full bg-[#0B0D11] border border-[#232B3B]">
+        <div className="flex flex-wrap gap-1 p-1 rounded-2xl bg-[#0B0D11] border border-[#232B3B]">
           {Object.entries(METRICS).map(([k, m]) => (
             <button key={k} type="button" data-testid={`chart-metric-${k}`} onClick={() => setMetric(k)} className={`tes-pill ${metric === k ? "tes-pill-on" : ""}`}>{m.label}</button>
           ))}

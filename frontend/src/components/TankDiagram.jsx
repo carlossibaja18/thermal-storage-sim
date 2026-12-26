@@ -16,6 +16,8 @@ export const TankDiagram = ({ p, mode, setMode }) => {
   const charging = mode === "charge";
   const cols = [0.25, 0.5, 0.75].map((f) => x + tw * f);
   const flowDir = charging ? "down" : "up";
+  const f = p.material === "water" || p.material === "molten_salt" ? "fluid" : "air";
+  const F = f.toUpperCase();
 
   return (
     <section className="tes-card p-5 flex flex-col" data-testid="tank-diagram">
@@ -61,8 +63,8 @@ export const TankDiagram = ({ p, mode, setMode }) => {
 
         <line x1={W / 2} y1={y - 8} x2={W / 2} y2={14} stroke="#FF6B00" strokeWidth="5" />
         <line x1={W / 2} y1={y + th + 8} x2={W / 2} y2={H - 14} stroke="#00B4D8" strokeWidth="5" />
-        <text x={W / 2 + 10} y={24} className="tes-svg-t" fill="#FF8800">{charging ? "HOT AIR IN" : "HOT AIR OUT"}</text>
-        <text x={W / 2 + 10} y={H - 16} className="tes-svg-t" fill="#00B4D8">{charging ? "COOL AIR OUT" : "COLD AIR IN"}</text>
+        <text x={W / 2 + 10} y={24} className="tes-svg-t" fill="#FF8800">{charging ? `HOT ${F} IN` : `HOT ${F} OUT`}</text>
+        <text x={W / 2 + 10} y={H - 16} className="tes-svg-t" fill="#00B4D8">{charging ? `COOL ${F} OUT` : `COLD ${F} IN`}</text>
 
         <text x={x - 14} y={y + 14} textAnchor="end" className="tes-svg-v" fill="#FF8800" data-testid="tank-hot-label">{p.tHot}°C</text>
         <text x={x - 14} y={y + th / 2 + 4} textAnchor="end" className="tes-svg-v" fill="#FFB703">{Math.round((p.tHot + p.tCold) / 2)}°C</text>
@@ -73,8 +75,8 @@ export const TankDiagram = ({ p, mode, setMode }) => {
 
       <p className="mt-3 text-xs text-[#9BA3B5] leading-relaxed" data-testid="mode-description">
         {charging
-          ? "Charging: hot air enters at the top and flows down, heating the material. The hot zone grows downward."
-          : "Discharging: cold air enters at the bottom and flows up, picking up heat. Hot air leaves at the top."}
+          ? `Charging: hot ${f} enters at the top and flows down, heating the ${f === "air" ? "material" : "tank"}. The hot zone grows downward.`
+          : `Discharging: cold ${f} enters at the bottom and flows up, picking up heat. Hot ${f} leaves at the top.`}
       </p>
     </section>
   );

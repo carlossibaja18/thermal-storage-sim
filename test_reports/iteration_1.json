@@ -1,0 +1,32 @@
+{
+  "summary": "I tested the frontend-only TES Simulator with Playwright at 1920px and 390px, and checked the math by hand. All 10 requested features pass. Defaults are exact: volume 75.40 m3, mass 78.4 t (78,414 kg), energy 7.23 MWh, usable 6.15 MWh, duration 30.7 h, heat loss 12.67 kW. Typing into inputs updates KPIs live. Values clamp on blur and on Enter (99 becomes 25, -3 becomes 0.2), and an empty input goes back to the previous value. The keyboard slider updates the input and the KPIs. Water and molten salt disable the void-fraction input and slider, and the density/cp values update for every material. Poor/good/excellent insulation give 42.22/12.67/4.22 kW. All 5 presets set every input and the insulation, and are highlighted until an edit is made. The charge/discharge toggle swaps airflow-down/airflow-up and the mode description. The 3 chart metrics switch and render 5 bars. Warnings show for hot<=cold, water above 100C and molten salt below 240C. All 8 accordion items toggle. The footer text is exact. Reset restores defaults and clears warnings. No horizontal overflow at 390px. No page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Input panel number boxes (.tes-num)", "issues": ["The browser's built-in number up/down arrows sit on top of the right-aligned digits (e.g. '4' in diameter-input is partly hidden). Hide the arrows (appearance:textfield / ::-webkit-inner-spin-button{display:none}) or add right padding."]},
+      {"screen": "Material chart, mobile 390px", "issues": ["The chart-metric pill group fills the whole card width; the 'Energy density' pill touches the card edge. Allow it to wrap or use smaller text."]},
+      {"screen": "Material chart Y axis", "issues": ["Tick labels are 11px #5C657A on a dark background, which is low contrast and hard to read."]},
+      {"screen": "Tank diagram for liquids", "issues": ["Labels say 'HOT AIR IN / COOL AIR OUT' and the mode text talks about air even when water or molten salt is selected. For liquids it should say fluid/hot fluid."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: hide the number-input arrows so they don't cover digits",
+    "Optional: let the chart metric toggle wrap on mobile",
+    "Optional: say 'fluid' instead of 'air' in the tank diagram/mode text when water or molten salt is selected",
+    "Optional: raise the contrast of the chart axis tick labels"
+  ],
+  "critical_code_review_comments": [
+    "No functional bugs found. The formulas in tes.js match the spec (A = pi*D*H + 2*pi*r^2, loss = U*A*(Tmean-20)/1000, clamped at >= 0).",
+    "NumberSlider only commits typed values that are in range; out-of-range values are applied on blur/Enter. This works as intended.",
+    "The Reset button does not reset the charge/discharge mode or the chart metric (probably fine)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (no backend)", "frontend": "100%"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Static frontend only. Testids follow {id}-input / {id}-slider (ids: diameter, height, t-hot, t-cold, void-fraction, power, efficiency), material-*, insulation-*, preset-*, mode-*, airflow-down/up, chart-metric-*, learn-*-trigger, kpi-*-value, input-warnings, reset-button, site-footer. All flows verified in iteration 1."
+}
