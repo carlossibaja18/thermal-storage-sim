@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, CartesianGrid } from "recharts";
 import { MATERIALS, compute, fmt } from "../lib/tes";
 
@@ -8,15 +7,16 @@ const METRICS = {
   density: { label: "Energy density", unit: "kWh/m³", get: (r) => r.density },
 };
 
-export const MaterialChart = ({ p }) => {
-  const [metric, setMetric] = useState("energy");
+export const DEFAULT_METRIC = "energy";
+
+export const MaterialChart = ({ p, metric, setMetric }) => {
   const M = METRICS[metric];
   const data = Object.keys(MATERIALS).map((k) => ({ key: k, name: MATERIALS[k].name, value: M.get(compute(p, k)) }));
 
   return (
     <section className="tes-card p-5" data-testid="material-chart">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <h3 className="tes-h3">03 / Material comparison</h3>
+        <h3 className="tes-h3">04 / Material comparison</h3>
         <div className="flex flex-wrap gap-1 p-1 rounded-2xl bg-[#0B0D11] border border-[#232B3B]">
           {Object.entries(METRICS).map(([k, m]) => (
             <button key={k} type="button" data-testid={`chart-metric-${k}`} onClick={() => setMetric(k)} className={`tes-pill ${metric === k ? "tes-pill-on" : ""}`}>{m.label}</button>
@@ -27,8 +27,8 @@ export const MaterialChart = ({ p }) => {
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
             <CartesianGrid stroke="#232B3B" strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey="name" tick={{ fill: "#9BA3B5", fontSize: 11 }} axisLine={{ stroke: "#323D52" }} tickLine={false} interval={0} />
-            <YAxis tick={{ fill: "#5C657A", fontSize: 11, fontFamily: "JetBrains Mono" }} axisLine={false} tickLine={false} width={56} tickFormatter={(v) => fmt(v, v < 10 ? 1 : 0)} />
+            <XAxis dataKey="name" tick={{ fill: "#D4D8E2", fontSize: 12 }} axisLine={{ stroke: "#323D52" }} tickLine={false} interval={0} />
+            <YAxis tick={{ fill: "#D4D8E2", fontSize: 13, fontFamily: "JetBrains Mono" }} axisLine={false} tickLine={false} width={64} tickFormatter={(v) => fmt(v, v < 10 ? 1 : 0)} />
             <Tooltip
               cursor={{ fill: "rgba(255,107,0,0.06)" }}
               contentStyle={{ background: "#11151D", border: "1px solid #323D52", borderRadius: 8, fontFamily: "JetBrains Mono", fontSize: 12 }}

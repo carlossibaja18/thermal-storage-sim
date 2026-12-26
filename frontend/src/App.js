@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import "@/App.css";
-import { Flame, RotateCcw, AlertTriangle } from "lucide-react";
+import { Flame, RotateCcw, AlertTriangle, Download } from "lucide-react";
 import { DEFAULTS, PRESETS, compute, warnings } from "./lib/tes";
+import { downloadSummary } from "./lib/summary";
 import { InputPanel } from "./components/InputPanel";
 import { KpiGrid } from "./components/KpiGrid";
 import { TankDiagram } from "./components/TankDiagram";
-import { MaterialChart } from "./components/MaterialChart";
+import { MaterialChart, DEFAULT_METRIC } from "./components/MaterialChart";
 import { WorkedExample } from "./components/WorkedExample";
 import { LearnSection } from "./components/LearnSection";
 import { Assumptions } from "./components/Assumptions";
@@ -43,13 +44,15 @@ export default function App() {
   const [p, setP] = useState(DEFAULTS);
   const [preset, setPreset] = useState(null);
   const [mode, setMode] = useState("charge");
+  const [metric, setMetric] = useState(DEFAULT_METRIC);
+  const reset = () => { setP(DEFAULTS); setPreset(null); setMode("charge"); setMetric(DEFAULT_METRIC); };
   const set = (k, v) => { setP((s) => ({ ...s, [k]: v })); setPreset(null); };
   const r = useMemo(() => compute(p), [p]);
   const warns = warnings(p);
 
   return (
     <div className="min-h-screen bg-[#0B0D11] text-[#F4F5F8] tes-grid-bg">
-      <Header onReset={() => { setP(DEFAULTS); setPreset(null); }} />
+      <Header onReset={reset} />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <div className="space-y-3 tes-rise">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF6B00]">Interactive engineering model</p>
@@ -68,12 +71,16 @@ export default function App() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-4"><InputPanel p={p} set={set} /></div>
           <div className="lg:col-span-8 space-y-6">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="tes-h3">Results · live</h3>
+              <button type="button" data-testid="download-summary-button" onClick={() => downloadSummary(p, r)} className="tes-pill border-[#323D52]"><Download size={12} /> Download summary</button>
+            </div>
             <KpiGrid r={r} p={p} />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <TankDiagram p={p} mode={mode} setMode={setMode} />
               <WorkedExample p={p} r={r} />
             </div>
-            <MaterialChart p={p} />
+            <MaterialChart p={p} metric={metric} setMetric={setMetric} />
           </div>
         </div>
 

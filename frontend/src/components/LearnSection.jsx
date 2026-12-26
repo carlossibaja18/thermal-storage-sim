@@ -13,7 +13,7 @@ const TOPICS = [
 
 export const LearnSection = () => (
   <section id="learn" className="tes-card p-5 sm:p-8" data-testid="learn-section">
-    <h2 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-[#F4F5F8] mb-1 font-head">Learn the basics</h2>
+    <h2 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-[#F4F5F8] mb-1 font-head">05 / Learn the basics</h2>
     <p className="text-sm text-[#9BA3B5] mb-5">Plain-English notes on the ideas behind this simulator.</p>
     <Accordion type="multiple" defaultValue={["what"]} className="divide-y divide-[#232B3B]">
       {TOPICS.map(([k, t, body]) => (

@@ -10,7 +10,7 @@ const ITEMS = [
 
 export const Assumptions = () => (
   <section className="tes-card p-5 sm:p-8" data-testid="assumptions-section">
-    <h2 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-[#F4F5F8] mb-4 font-head">Assumptions & limitations</h2>
+    <h2 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-[#F4F5F8] mb-4 font-head">06 / Assumptions & limitations</h2>
     <ul className="space-y-2.5">
       {ITEMS.map((t, i) => (
         <li key={i} className="flex gap-3 text-sm text-[#9BA3B5]">
