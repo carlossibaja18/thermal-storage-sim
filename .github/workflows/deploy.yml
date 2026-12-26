@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install --legacy-peer-deps
+      - run: npm install --legacy-peer-deps ajv@^8.17.1 ajv-keywords@^5.1.0
       - run: npm run build
         env:
           CI: false
