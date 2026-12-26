@@ -42,5 +42,5 @@ export function downloadSummary(p, r) {
   a.href = url;
   a.download = `tes-summary-${p.material}.txt`;
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

@@ -1,0 +1,20 @@
+{
+  "summary": "Iteration 2 frontend testing with Playwright at 1920px and 390px. All 6 requested fixes pass and nothing has regressed. (1) All 10 chart ticks use fill #D4D8E2; X-axis ticks are 12px and Y-axis ticks are 13px. (2) Test: set discharge mode, the duration metric, diameter 5 and water, then click Reset. Afterwards mode-charge has tes-pill-on, airflow-down is present and airflow-up is gone, chart-metric-energy is active, diameter is 4, sand is selected and the KPIs are back to defaults. (3) The download is named tes-summary-sand.txt. It lists all the required inputs and results, and the values match the KPIs: 75.40 m3, 78,414 kg / 78.4 t, 7.23 MWh, 6.15 MWh, 30.73 h, 95.9 kWh/m3, 12.67 kW, 100.53 m2. For water the file is tes-summary-water.txt and the void fraction reads 'N/A (liquid)'. (4) The headers in DOM order are 01 Inputs, 02 Tank state, 03 Worked example, 04 Material comparison, 05 Learn, 06 Assumptions. (5) The worked example shows 26,033,498,674 J, with no 'e+'. (6) For water and molten salt the void-fraction input is disabled. The slider thumb has data-disabled and no tabindex, and keyboard arrows and mouse drags leave the value at 0.35. For basalt, sand and concrete it is enabled, and a drag changes the value from 0.35 to 0.57. Regression: the default KPIs are exact (75.40 / 78.4 / 7.23 / 6.15 / 30.7 / 12.67). All 5 presets apply and are highlighted, and the void-fraction disabled state follows the material. No horizontal overflow at 390px. No page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "downloadSummary calls URL.revokeObjectURL right after a.click(). This works in Chromium (verified), but some browsers (older Safari/Firefox) can cancel the download. Optional: wrap the revoke in setTimeout(..., 0)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (no backend)", "frontend": "100%"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Static frontend only. Iterations 1 and 2 pass fully. Testids: {id}-input/{id}-slider/{id}-control (ids: diameter, height, t-hot, t-cold, void-fraction, power, efficiency), material-*, insulation-*, preset-* (home-water, district-water, sand-battery, basalt-bed, csp-salt), mode-charge/discharge, airflow-down/up, chart-metric-energy/duration/density, kpi-*-value, download-summary-button, reset-button, worked-example, material-chart."
+}

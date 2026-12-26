@@ -9,6 +9,6 @@ Single-page, static, browser-only TES simulator for Carlos Sibaja's ME portfolio
 - React-only app: lib/tes.js (model), InputPanel, NumberSlider, KpiGrid, TankDiagram, MaterialChart (recharts), WorkedExample, LearnSection, Assumptions
 - 5 presets, warnings (hot<=cold, water>100 °C, salt <240 °C), reset, mobile layout
 - Tested: 100% frontend pass (iteration_1)
+- Dec 2026 iter 2: brighter chart ticks, Reset restores mode+chart metric, Download summary (.txt), sections numbered 01–06, joules with separators, void fraction disable verified
 ## Backlog
-- P1: chart axis contrast, reset also resets mode/chart metric
-- P2: CSV/summary export, unit toggle (°F / BTU), thermocline animation, GitHub Pages deploy guide
+- P2: unit toggle (°F / BTU), thermocline animation, GitHub Pages deploy guide
