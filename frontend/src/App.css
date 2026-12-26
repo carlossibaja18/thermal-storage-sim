@@ -1,34 +1,66 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
-}
+body { background: #0B0D11; font-family: "IBM Plex Sans", sans-serif; }
+.font-head { font-family: "Chivo", sans-serif; }
+.font-mono, code { font-family: "JetBrains Mono", ui-monospace, monospace; }
+::selection { background: #FF6B00; color: #0B0D11; }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.tes-grid-bg {
+  background-image: linear-gradient(rgba(35,43,59,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(35,43,59,0.25) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
+.tes-card { background: #161B26; border: 1px solid #232B3B; border-radius: 12px; transition: border-color .2s ease, background-color .2s ease; }
+.tes-kpi:hover { border-color: #323D52; background: #1C2332; }
+.tes-h3 { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9BA3B5; font-weight: 600; }
+.tes-label { font-size: 13px; color: #F4F5F8; font-weight: 500; }
+.tes-num {
+  width: 92px; text-align: right; background: #0B0D11; border: 1px solid #232B3B; border-radius: 6px;
+  padding: 4px 8px; font-family: "JetBrains Mono", monospace; font-size: 13px; color: #FF8800; outline: none;
+  transition: border-color .15s ease;
+}
+.tes-num:focus { border-color: #FF6B00; }
+.tes-slider [role="slider"] { background: #FF6B00; border-color: #FF8800; box-shadow: 0 0 0 4px rgba(255,107,0,.15); }
+.tes-slider > span:first-child { background: #232B3B; }
+.tes-slider > span:first-child > span { background: linear-gradient(90deg, #00B4D8, #FF6B00); }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.tes-seg {
+  padding: 8px 10px; border-radius: 8px; border: 1px solid #232B3B; background: #0B0D11; color: #9BA3B5;
+  font-size: 12.5px; transition: border-color .15s ease, color .15s ease, background-color .15s ease;
 }
+.tes-seg:hover { border-color: #323D52; color: #F4F5F8; }
+.tes-seg-on { border-color: #FF6B00; color: #FF8800; background: rgba(255,107,0,.08); }
+.tes-prop { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 8px; background: #0B0D11; border: 1px dashed #232B3B; }
+.tes-prop span { color: #5C657A; font-size: 10px; text-transform: uppercase; }
+.tes-prop b { color: #F4F5F8; font-weight: 600; }
 
-.App-link {
-    color: #61dafb;
+.tes-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 12px;
+  color: #9BA3B5; border: 1px solid transparent; transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+  white-space: nowrap;
 }
+.tes-pill:hover { color: #F4F5F8; border-color: #323D52; }
+.tes-pill-on { background: #FF6B00; color: #0B0D11; font-weight: 600; }
+.tes-pill-on:hover { color: #0B0D11; }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.tes-preset {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 14px; border-radius: 10px;
+  background: #11151D; border: 1px solid #232B3B; transition: border-color .15s ease, transform .15s ease;
 }
+.tes-preset:hover { border-color: #FF6B00; transform: translateY(-2px); }
+.tes-preset-on { border-color: #FF6B00; box-shadow: inset 0 -2px 0 #FF6B00; }
+
+.tes-logo { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; color: #0B0D11; background: linear-gradient(135deg, #FF3D00, #FFB703); animation: tes-glow 2.8s ease-in-out infinite; }
+@keyframes tes-glow { 50% { box-shadow: 0 0 22px rgba(255,107,0,.55); } }
+
+.tes-eq { font-family: "JetBrains Mono", monospace; font-size: 12px; color: #FFD3A8; background: rgba(11,13,17,.8); border: 1px solid rgba(255,107,0,.2); border-radius: 6px; padding: 6px 10px; overflow-x: auto; white-space: normal; word-break: break-word; }
+
+.tes-svg-t { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .05em; }
+.tes-svg-v { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; }
+.tes-fill { animation: tes-shimmer 4s ease-in-out infinite; }
+@keyframes tes-shimmer { 50% { opacity: .88; } }
+.tes-flow { stroke: rgba(244,245,248,.85); stroke-width: 2.5; stroke-dasharray: 10 14; stroke-linecap: round; }
+.tes-flow.down, .tes-flow.up { animation: tes-flow 1.1s linear infinite; }
+@keyframes tes-flow { to { stroke-dashoffset: -24; } }
+
+.tes-rise { animation: tes-rise .6s ease-out both; }
+@keyframes tes-rise { from { opacity: 0; transform: translateY(12px); } }
+
+input[type=number]::-webkit-inner-spin-button { opacity: .3; }

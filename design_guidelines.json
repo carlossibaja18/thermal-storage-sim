@@ -1,0 +1,414 @@
+{
+  "project_metadata": {
+    "title": "Thermal Energy Storage (TES) Simulator",
+    "target_audience": "Mechanical engineering recruiters, professors, energy storage engineers, and engineering students",
+    "author": "Carlos Sibaja",
+    "role": "Mechanical Engineering Student",
+    "app_type": "Single-page interactive technical dashboard & portfolio showcase",
+    "tech_stack": "React 19, Tailwind CSS, shadcn/ui primitives, Recharts, Framer Motion, Lucide Icons",
+    "architecture": "100% Client-side browser execution, static hosting ready (GitHub Pages / Vercel), zero backend/AI calls"
+  },
+  "design_identity": {
+    "style": "Dark Engineering Telemetry & SCADA Instrument",
+    "emotional_archetype": "The Performance Pro / High-Precision Laboratory Tool",
+    "vibe": "Tactical minimalism, physical thermodynamic feedback, deep obsidian canvas with thermal spectrum accents (cold cryogenic blue to incandescent molten heat orange)",
+    "anti_patterns_avoided": [
+      "No generic AI purple/violet gradients (#7351B7 forbidden)",
+      "No stock photos (strictly zero stock photography as per prompt)",
+      "No centered text on engineering data widgets",
+      "No washed-out gray-on-gray low-contrast labels",
+      "No flat static SVGs; tank diagram must dynamically morph and animate airflow/fluid convective paths"
+    ]
+  },
+  "typography": {
+    "font_strategy": "Precision Swiss Engineering + Scientific Monospace",
+    "headline_font": "Outfit, 'Chivo', 'Barlow Condensed', sans-serif",
+    "body_font": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+    "numeric_mono_font": "ui-monospace, 'JetBrains Mono', 'Source Code Pro', monospace",
+    "scale": {
+      "h1_title": "text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight uppercase",
+      "h2_section": "text-lg sm:text-xl font-bold tracking-tight uppercase text-zinc-100 flex items-center gap-2",
+      "h3_card": "text-xs font-semibold tracking-wider uppercase text-zinc-400 font-mono",
+      "kpi_value": "text-2xl sm:text-3xl font-black tracking-tight font-mono",
+      "body": "text-sm text-zinc-300 leading-relaxed",
+      "equation": "text-sm sm:text-base font-mono bg-zinc-950/80 px-3 py-2 rounded border border-orange-500/20 text-orange-200"
+    }
+  },
+  "colors": {
+    "theme": "dark",
+    "palette": {
+      "background_base": "#0B0D11",
+      "background_elevated": "#11151D",
+      "background_card": "#161B26",
+      "background_card_hover": "#1C2332",
+      "border_subtle": "#232B3B",
+      "border_strong": "#323D52",
+      "text_primary": "#F4F5F8",
+      "text_secondary": "#9BA3B5",
+      "text_muted": "#5C657A",
+      "heat_primary": "#FF6B00",
+      "heat_glow": "#FF8800",
+      "heat_hot": "#FF3D00",
+      "heat_amber": "#FFB703",
+      "cold_blue": "#00B4D8",
+      "cold_deep": "#0077B6",
+      "efficiency_green": "#10B981",
+      "warning_amber": "#F59E0B"
+    },
+    "thermal_gradients": {
+      "tank_fill_gradient": "linear-gradient(to bottom, #FF3D00 0%, #FF8800 35%, #FB8500 60%, #00B4D8 95%, #0077B6 100%)",
+      "glow_border_orange": "linear-gradient(90deg, rgba(255,107,0,0.4) 0%, rgba(255,183,3,0.1) 100%)"
+    }
+  },
+  "layout_architecture": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8",
+    "header": {
+      "type": "Fixed or sticky top glassmorphic bar (backdrop-blur-xl bg-[#0B0D11]/90 border-b border-[#232B3B] z-40)",
+      "left": "Logo badge with animated flame/thermometer icon + 'TES SIMULATOR' + engineering subtitle ('CARLOS SIBAJA | MECH ENG PORTFOLIO')",
+      "right": "Quick Preset Selector pill buttons, Unit Toggle / Reset action, GitHub static export badge"
+    },
+    "grid_structure": {
+      "main_interactive_section": "grid grid-cols-1 lg:grid-cols-12 gap-6",
+      "input_column": "lg:col-span-4 space-y-6",
+      "visualization_and_kpi_column": "lg:col-span-8 space-y-6",
+      "secondary_analysis_section": "grid grid-cols-1 lg:grid-cols-12 gap-6",
+      "chart_column": "lg:col-span-7",
+      "worked_example_column": "lg:col-span-5",
+      "learn_section": "col-span-full"
+    }
+  },
+  "core_components": {
+    "preset_bar": {
+      "description": "One-click mechanical engineering benchmark presets",
+      "presets": [
+        {
+          "id": "district-water",
+          "name": "District Heating Water Buffer",
+          "material": "water",
+          "diameter": 4.0,
+          "height": 8.0,
+          "t_hot": 90,
+          "t_cold": 45,
+          "void_fraction": 0,
+          "insulation": "good",
+          "discharge_power": 300,
+          "efficiency": 94,
+          "tag": "HVAC / Municipal"
+        },
+        {
+          "id": "solar-salt",
+          "name": "CSP Molten Salt Tower",
+          "material": "molten_salt",
+          "diameter": 12.0,
+          "height": 14.0,
+          "t_hot": 565,
+          "t_cold": 290,
+          "void_fraction": 0,
+          "insulation": "excellent",
+          "discharge_power": 12000,
+          "efficiency": 91,
+          "tag": "Concentrated Solar"
+        },
+        {
+          "id": "packed-basalt",
+          "name": "Industrial Basalt Packed Bed",
+          "material": "basalt",
+          "diameter": 6.0,
+          "height": 10.0,
+          "t_hot": 550,
+          "t_cold": 120,
+          "void_fraction": 0.38,
+          "insulation": "excellent",
+          "discharge_power": 1500,
+          "efficiency": 86,
+          "tag": "High-Temp Waste Heat"
+        },
+        {
+          "id": "polar-sand",
+          "name": "Sand Battery Thermal Core",
+          "material": "sand",
+          "diameter": 5.0,
+          "height": 7.0,
+          "t_hot": 480,
+          "t_cold": 80,
+          "void_fraction": 0.35,
+          "insulation": "good",
+          "discharge_power": 150,
+          "efficiency": 84,
+          "tag": "Grid Energy Storage"
+        },
+        {
+          "id": "concrete-core",
+          "name": "Solid Concrete Storage Block",
+          "material": "concrete",
+          "diameter": 3.5,
+          "height": 6.0,
+          "t_hot": 380,
+          "t_cold": 140,
+          "void_fraction": 0.08,
+          "insulation": "good",
+          "discharge_power": 450,
+          "efficiency": 88,
+          "tag": "Industrial Heat"
+        }
+      ]
+    },
+    "input_panel": {
+      "path": "/app/frontend/src/components/InputPanel.jsx",
+      "controls": [
+        "Tank Diameter (m): Slider (0.5 to 25m, step 0.1) + Direct Number Input",
+        "Tank Height (m): Slider (1 to 30m, step 0.1) + Direct Number Input",
+        "Storage Material: Visual card selector with badge (Basalt, Sand, Concrete, Water, Molten Salt)",
+        "Hot Temperature T_hot (°C): Slider & Input (limits dynamically validated based on material phase limits)",
+        "Cold Temperature T_cold (°C): Slider & Input (ensures T_cold < T_hot with dynamic validation)",
+        "Void Fraction ε: Slider (0.15 to 0.50, step 0.01). CRITICAL: Automatically DISABLED with informative badge 'N/A for Pure Liquids' when Water or Molten Salt is selected",
+        "Insulation Grade: Segmented toggle ('Poor [U=1.5 W/m²K]', 'Good [U=0.45 W/m²K]', 'Excellent [U=0.15 W/m²K]')",
+        "Discharge Power (kW): Slider (10 to 50,000 kW, logarithmic or fine-stepped) + Input",
+        "Round-trip Efficiency (%): Slider (50% to 99%, step 1%) + Input"
+      ]
+    },
+    "kpi_metrics_grid": {
+      "path": "/app/frontend/src/components/KpiGrid.jsx",
+      "metrics": [
+        {
+          "id": "tank_volume",
+          "label": "Tank Volume",
+          "unit": "m³",
+          "format": "2 decimal places",
+          "icon": "Box"
+        },
+        {
+          "id": "storage_mass",
+          "label": "Effective Storage Mass",
+          "unit": "tonnes (and kg)",
+          "format": "Compact notation + exact tooltip",
+          "icon": "Weight"
+        },
+        {
+          "id": "stored_thermal_energy",
+          "label": "Stored Thermal Energy (Gross)",
+          "unit": "MWh (and kWh)",
+          "accent": "heat_glow",
+          "icon": "Flame"
+        },
+        {
+          "id": "usable_energy",
+          "label": "Net Usable Energy",
+          "unit": "MWh (after round-trip η)",
+          "accent": "efficiency_green",
+          "icon": "Zap"
+        },
+        {
+          "id": "discharge_duration",
+          "label": "Discharge Duration",
+          "unit": "Hours (and Days:Hours breakdown)",
+          "accent": "text_primary",
+          "icon": "Clock"
+        },
+        {
+          "id": "volumetric_energy_density",
+          "label": "Volumetric Energy Density",
+          "unit": "kWh / m³",
+          "icon": "Layers"
+        },
+        {
+          "id": "standing_heat_loss",
+          "label": "Standing Heat Loss Rate",
+          "unit": "kW thermal loss to ambient (20°C)",
+          "accent": "warning_amber",
+          "icon": "ThermometerSnowflake"
+        }
+      ]
+    },
+    "interactive_tank_svg": {
+      "path": "/app/frontend/src/components/TankDiagram.jsx",
+      "features": [
+        "Proportional SVG aspect ratio scaling with tank diameter vs height",
+        "Realistic cylindrical tank container with top & bottom domed caps, outer insulation cladding layer",
+        "Internal thermal stratification gradient: Hot glowing orange/crimson at top to cryogenic azure blue at bottom",
+        "Thermocline zone divider indicator line with gradient transition",
+        "Packed bed particle texture representation when solid material (basalt/sand/concrete) is selected, vs liquid wave shimmer for water/molten salt",
+        "Charge / Discharge mode interactive toggle switch",
+        "Animated flow arrows: When CHARGING (hot fluid injects at top nozzle, cold fluid extracts at bottom drain); When DISCHARGING (cold fluid enters bottom nozzle, hot fluid emerges at top manifold)",
+        "Live dimension dimensioning lines with callouts: 'H = {height} m' on right, 'D = {diameter} m' on bottom",
+        "Hover tooltip over tank layers showing local temperature estimate"
+      ]
+    },
+    "material_comparison_chart": {
+      "path": "/app/frontend/src/components/MaterialComparisonChart.jsx",
+      "library": "Recharts (BarChart & Line overlay)",
+      "functionality": "Calculates and plots Stored Energy (MWh) and Volumetric Energy Density (kWh/m³) across all 5 materials given the user's current tank dimensions and temperature delta. Highlights the currently selected material with a distinct glowing bar/border."
+    },
+    "worked_example_and_formula": {
+      "path": "/app/frontend/src/components/WorkedExample.jsx",
+      "content": "Displays the governing sensible heat equation Q = m · c_p · ΔT step-by-step. Replaces each variable with the live computed numbers: Mass (kg) × Specific Heat (kJ/kg·K) × ΔT (K) = Heat in kJ -> converted to kWh and MWh. Fully updates in real-time as user changes any slider!"
+    },
+    "learn_section": {
+      "path": "/app/frontend/src/components/LearnSection.jsx",
+      "format": "Engineering handbook tabs / accordion cards with clean diagrams & plain-English explanations",
+      "topics": [
+        "1. What is Thermal Energy Storage (TES)?",
+        "2. Sensible Heat vs. Latent Heat Storage",
+        "3. Packed Bed Storage & Void Fraction (ε)",
+        "4. Thermal Stratification & The Thermocline Effect",
+        "5. Insulation & Heat Loss Mechanism (U-values & Fourier's Law)",
+        "6. Charge vs. Discharge Operating Dynamics",
+        "7. The Fundamental Equation: Q = m · c_p · ΔT"
+      ]
+    },
+    "assumptions_modal_or_card": {
+      "path": "/app/frontend/src/components/AssumptionsSection.jsx",
+      "honesty_points": [
+        "Constant Specific Heat (cp) and density evaluated at mean temperature; in reality, cp exhibits mild non-linear temperature dependence.",
+        "Ideal 1D thermal stratification (piston-flow model). Real tanks experience thermal mixing, conduction through the tank wall, and thermocline degradation over holding periods.",
+        "Steady-state heat loss calculation based on lumped overall heat transfer coefficient (U-value) with constant ambient T_amb = 20°C and uniform mean tank temperature.",
+        "Constant discharge power assumed until complete thermal exhaustion without turbine/heat-exchanger pinch-point derating.",
+        "Solid packed beds assume uniform spherical/crushed packing with constant void fraction; wall effects and channeling are neglected.",
+        "Operational temperature boundaries: Water operates unpressurized up to 95°C (steam explosion hazard above 100°C unless pressurized). Molten salt must remain above its freezing point (~220°C) and below thermal decomposition (~585°C)."
+      ]
+    },
+    "portfolio_footer": {
+      "path": "/app/frontend/src/components/Footer.jsx",
+      "content": "Built by Carlos Sibaja, mechanical engineering student, learning thermal storage.",
+      "badges": [
+        "100% In-Browser Simulation",
+        "Zero Backend / Static Host Ready",
+        "Thermodynamics & Heat Transfer Portfolio"
+      ]
+    }
+  },
+  "textbook_thermodynamic_data": {
+    "water": {
+      "name": "Water (Liquid)",
+      "type": "liquid",
+      "density_kg_m3": 998,
+      "specific_heat_kj_kg_k": 4.184,
+      "typical_t_min": 20,
+      "typical_t_max": 95,
+      "void_fraction_applicable": false,
+      "cost_tier": "Very Low",
+      "notes": "Highest specific heat of common fluids. Limited to <100°C unless pressurized containment is engineered."
+    },
+    "molten_salt": {
+      "name": "Solar Molten Salt (60% NaNO3 / 40% KNO3)",
+      "type": "liquid",
+      "density_kg_m3": 1850,
+      "specific_heat_kj_kg_k": 1.55,
+      "typical_t_min": 290,
+      "typical_t_max": 565,
+      "void_fraction_applicable": false,
+      "cost_tier": "Medium-High",
+      "notes": "Standard fluid for Concentrated Solar Power (CSP). Freeze risk below ~220°C; thermal decomposition above ~585°C."
+    },
+    "basalt": {
+      "name": "Basalt Rock (Crushed / Packed Bed)",
+      "type": "solid_packed_bed",
+      "solid_density_kg_m3": 2800,
+      "specific_heat_kj_kg_k": 1.05,
+      "typical_t_min": 100,
+      "typical_t_max": 650,
+      "void_fraction_applicable": true,
+      "default_void_fraction": 0.38,
+      "cost_tier": "Extremely Low",
+      "notes": "High thermal stability up to 1000°C. Excellent for industrial air-based packed bed TES."
+    },
+    "sand": {
+      "name": "Silica Sand (Packed Bed)",
+      "type": "solid_packed_bed",
+      "solid_density_kg_m3": 2600,
+      "specific_heat_kj_kg_k": 0.84,
+      "typical_t_min": 50,
+      "typical_t_max": 500,
+      "void_fraction_applicable": true,
+      "default_void_fraction": 0.35,
+      "cost_tier": "Extremely Low",
+      "notes": "Popularized by commercial sand battery systems for seasonal and weekly district heat storage."
+    },
+    "concrete": {
+      "name": "Thermal Storage Concrete (Cast Solid / Channel Core)",
+      "type": "solid_structured",
+      "solid_density_kg_m3": 2300,
+      "specific_heat_kj_kg_k": 0.92,
+      "typical_t_min": 80,
+      "typical_t_max": 400,
+      "void_fraction_applicable": true,
+      "default_void_fraction": 0.08,
+      "cost_tier": "Low",
+      "notes": "Structured solid blocks cast with embedded heat exchanger tubing; low void fraction represents piping channels."
+    },
+    "insulation_u_values_w_m2_k": {
+      "poor": {
+        "label": "Poor (Thin / Degraded)",
+        "u_value": 1.5,
+        "description": "50mm basic mineral wool or aged cladding"
+      },
+      "good": {
+        "label": "Good (Standard Industrial)",
+        "u_value": 0.45,
+        "description": "150mm high-density rockwool with aluminum foil barrier"
+      },
+      "excellent": {
+        "label": "Excellent (Super-Insulation)",
+        "u_value": 0.15,
+        "description": "250mm multi-layer microporous / aerogel composite jacket"
+      }
+    }
+  },
+  "mathematical_formulas": {
+    "volume_m3": "V = π · (D / 2)² · H",
+    "effective_solid_mass_kg": {
+      "liquids": "m = V · ρ",
+      "solids": "m = V · (1 - ε) · ρ_solid"
+    },
+    "delta_t_k": "ΔT = T_hot - T_cold",
+    "stored_energy_kj": "Q_kJ = m · c_p · ΔT",
+    "stored_energy_kwh": "Q_kWh = Q_kJ / 3600",
+    "stored_energy_mwh": "Q_MWh = Q_kWh / 1000",
+    "usable_energy_kwh": "Q_usable_kWh = Q_kWh · (η / 100)",
+    "usable_energy_mwh": "Q_usable_MWh = Q_usable_kWh / 1000",
+    "discharge_duration_hours": "Duration_h = Q_usable_kWh / Discharge_Power_kW",
+    "volumetric_density_kwh_m3": "Density_kWh_m3 = Q_kWh / V",
+    "tank_surface_area_m2": "A = π · D · H + 2 · π · (D / 2)²",
+    "standing_heat_loss_kw": "P_loss_kW = (A · U · (T_avg - T_amb)) / 1000 where T_avg = (T_hot + T_cold) / 2 and T_amb = 20°C"
+  },
+  "test_id_conventions": {
+    "preset_button": "preset-button-{preset_id}",
+    "input_diameter": "input-tank-diameter",
+    "slider_diameter": "slider-tank-diameter",
+    "input_height": "input-tank-height",
+    "slider_height": "slider-tank-height",
+    "material_select": "material-option-{material_key}",
+    "input_t_hot": "input-t-hot",
+    "slider_t_hot": "slider-t-hot",
+    "input_t_cold": "input-t-cold",
+    "slider_t_cold": "slider-t-cold",
+    "input_void_fraction": "input-void-fraction",
+    "slider_void_fraction": "slider-void-fraction",
+    "insulation_toggle": "insulation-toggle-{grade}",
+    "input_discharge_power": "input-discharge-power",
+    "slider_discharge_power": "slider-discharge-power",
+    "input_efficiency": "input-roundtrip-efficiency",
+    "slider_efficiency": "slider-roundtrip-efficiency",
+    "mode_toggle_charge": "mode-toggle-charge",
+    "mode_toggle_discharge": "mode-toggle-discharge",
+    "kpi_card": "kpi-card-{metric_id}",
+    "kpi_value": "kpi-value-{metric_id}",
+    "tank_diagram_svg": "tank-diagram-svg",
+    "material_comparison_chart": "material-comparison-chart",
+    "worked_example_box": "worked-example-box",
+    "learn_section_tab": "learn-tab-{tab_id}",
+    "assumptions_toggle_button": "assumptions-toggle-button",
+    "footer_author_credits": "footer-author-credits"
+  },
+  "instructions_to_main_agent": [
+    "1. Keep everything 100% in the client (pure browser logic). Do not add any backend fetch requests or API endpoints.",
+    "2. Maintain strict dark theme: deep obsidian background (#0B0D11, #11151D), high-contrast data, and vibrant heat accents (#FF6B00, #FF8800).",
+    "3. When Water or Molten Salt is selected, disable the Void Fraction slider and show an explanatory badge explaining that pure fluids do not contain packed bed interstitial voids.",
+    "4. Add temperature validation warnings if T_hot is set above water boiling point (<95°C for safe unpressurized buffer) or molten salt freeze limits (<220°C).",
+    "5. The interactive SVG tank diagram MUST feature smooth animated airflow/fluid arrows and color transitions matching the active Charge/Discharge mode toggle.",
+    "6. Ensure the Worked Example dynamically updates with current live inputs and cleanly highlights the formula Q = m · cp · ΔT.",
+    "7. Include Carlos Sibaja portfolio footer: 'Built by Carlos Sibaja, mechanical engineering student, learning thermal storage.'",
+    "8. Every button, slider, input, and KPI card must have its data-testid attribute attached as specified in test_id_conventions.",
+    "9. Ensure mobile responsiveness: layout must stack gracefully on screens < 1024px while keeping sliders touch-friendly."
+  ]
+}
